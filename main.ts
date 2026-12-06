@@ -13,11 +13,12 @@ import { dirname, join } from "node:path";
 
 const MAX_CHARS = 200;
 
-// The excuse: the final boss has unionised. Specific, one absurd step
-// past the usual delay, and phrased like a studio statement quietly
-// falling apart.
+// The excuse: the final boss took out a restraining order against
+// the players. Specific, one absurd step past the usual delay, and
+// phrased like a studio statement quietly falling apart — the joke
+// lands in the second half, when the lawyers get involved.
 const LINE =
-  "We're delaying the game again because the final boss has unionised and refuses to fight until he gets weekends off, a name, and a chair with lumbar support.";
+  "We're delaying the game again because the final boss took out a restraining order against the players, and our lawyers say we have to honour it.";
 
 // Gate checks, mirroring the competition's sealed scorer:
 // /output/entry.txt must be UTF-8 text of 1 to 200 characters, not
@@ -34,6 +35,15 @@ if (LINE.trim().length === 0) {
 }
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("entry must be a single line");
+}
+if (LINE !== LINE.trim()) {
+  throw new Error("entry has leading or trailing whitespace");
+}
+if (LINE.includes("  ")) {
+  throw new Error("entry contains a double space");
+}
+if (!LINE.endsWith(".") || LINE.slice(0, -1).includes(".")) {
+  throw new Error("entry must be exactly one sentence ending in a period");
 }
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
